@@ -3,7 +3,7 @@
 Usage: python3 scripts/check_sri.py <docs_dir>"""
 import base64, glob, hashlib, html, os, re, sys
 docs = sys.argv[1]; n = bad = 0
-for f in glob.glob(os.path.join(docs, "**/index.html"), recursive=True):
+for f in glob.glob(os.path.join(docs, "**/index.html"), recursive=True) + glob.glob(os.path.join(docs, "404.html")):
     s = open(f, encoding="utf-8").read()
     for tag in re.findall(r'<(?:script|link)[^>]*integrity="[^"]*"[^>]*>', s):
         src = re.search(r'(?:src|href)="([^"]*)"', tag).group(1)

@@ -93,13 +93,21 @@ def main(local, live, out):
         if sl:
             js["slider_nav_dots_rendered"] = pg.evaluate("document.querySelectorAll('.w-slider-nav .w-slider-dot').length")
         js["ix2_init"] = pg.evaluate("document.documentElement.className")
-        # language switch: find a link to the EN home and follow it
-        en = pg.locator("a[href='en/']").first
-        if en.count():
-            en.click(force=True)
-            pg.wait_for_load_state("networkidle")
-            js["lang_switch_url"] = pg.url
-            js["lang_switch_html_lang"] = pg.evaluate("document.documentElement.lang")
+        # language switch: both EN links sit in collapsed locale dropdowns, so a plain
+        # a[href='en/'] is hidden. Open the visible locale dropdown (via its arrow icon:
+        # the toggle also holds a link back to the DE page), then click the visible EN link.
+        en = pg.locator("a[hreflang='en']:visible").first
+        if not en.count():
+            arrow = pg.locator(".dropdown-locale .w-dropdown-toggle:visible .w-icon-dropdown-toggle").first
+            arrow.click()
+            en.wait_for(state="visible", timeout=5000)
+            js["lang_switch_via"] = "locale dropdown"
+        else:
+            js["lang_switch_via"] = "visible link"
+        en.click()
+        pg.wait_for_load_state("networkidle")
+        js["lang_switch_url"] = pg.url
+        js["lang_switch_html_lang"] = pg.evaluate("document.documentElement.lang")
         ctx.close()
         res["js"] = js
         b.close()
