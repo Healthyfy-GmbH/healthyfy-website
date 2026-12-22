@@ -84,6 +84,14 @@ def rel(from_url, target):
     return r
 
 
+def install_homepage(out):
+    """Keep the Luna homepage when rebuilding the remaining Webflow pages."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "homepage")
+    shutil.copyfile(os.path.join(src, "index.html"), os.path.join(out, "index.html"))
+    assets = os.path.join("assets", "healthyfy-luna")
+    shutil.copytree(os.path.join(src, assets), os.path.join(out, assets), dirs_exist_ok=True)
+
+
 class Builder:
     def __init__(self, backup, vendor, out):
         self.backup, self.vendor, self.out = backup, vendor, out
@@ -257,6 +265,7 @@ class Builder:
                     fh.write(html)
                 self.pages[purl] = mirror_rel
         self.build_404()
+        install_homepage(self.out)
         # GitHub Pages helpers
         open(os.path.join(self.out, ".nojekyll"), "w").close()
         # Custom domain for GitHub Pages (the build wipes docs/, so write it here)

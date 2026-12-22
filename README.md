@@ -1,7 +1,19 @@
-# healthyfy.io – static site (Webflow export)
+# Healthyfy website
 
-`docs/` is the complete static site, ready for GitHub Pages ("Deploy from branch", folder `/docs`).
-Nothing has been published yet. No remote, no CNAME, no DNS changes.
+[www.healthyfy.io](https://www.healthyfy.io/) is published by GitHub Pages from
+`main` under `docs/`. Both the apex and www use HTTPS.
+
+The German homepage lives in `homepage/`. Its CSS, JavaScript, images and fonts
+are self-hosted. To update just that page, edit the source, run the following
+command at the repository root and commit both the source and published files.
+
+```sh
+python3 -c "from scripts.build import install_homepage; install_homepage('docs')"
+```
+
+The English site and the remaining pages use the static Webflow export.
+A full rebuild installs the German homepage after importing those pages.
+Run the checks below before publishing.
 
 ## Rebuild
 
