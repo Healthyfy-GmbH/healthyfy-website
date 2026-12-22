@@ -259,6 +259,9 @@ class Builder:
         self.build_404()
         # GitHub Pages helpers
         open(os.path.join(self.out, ".nojekyll"), "w").close()
+        # Custom domain for GitHub Pages (the build wipes docs/, so write it here)
+        with open(os.path.join(self.out, "CNAME"), "w") as fh:
+            fh.write("www.healthyfy.io\n")
         urls = sorted(u for u in self.pages if u not in NOT_IN_SITEMAP)
         with open(os.path.join(self.out, "sitemap.xml"), "w") as fh:
             fh.write('<?xml version="1.0" encoding="UTF-8"?>\n'
